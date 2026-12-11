@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Environment, Nature & Global Issues — EVI 60-Min Interactive Lesson</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1B4332',
+            sage: '#2D6A4F',
+            fern: '#40916C',
+            mint: '#D8F3DC',
+            sand: '#FAF9F6',
+            amberExam: '#D97706',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1F2937;
+    }
+    .botanical-pattern {
+      background-image: radial-gradient(#2D6A4F 0.75px, transparent 0.75px), radial-gradient(#2D6A4F 0.75px, #FAF9F6 0.75px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+    .tab-active {
+      background-color: #1B4332;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.25);
+    }
+    .teacher-only {
+      display: none;
+    }
+    body.teacher-mode .teacher-only {
+      display: block;
+    }
+    body.teacher-mode .teacher-inline {
+      display: inline-flex;
+    }
+    .teacher-inline {
+      display: none;
+    }
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #95D5B2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2D6A4F;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-mint selection:text-forest">
+
+  <!-- TOP STICKY CONTROL BAR: 60-MIN PACING TIMER & TEACHER MODE -->
+  <header class="sticky top-0 z-50 bg-forest text-white shadow-lg border-b border-sage">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Lesson Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-mint text-forest flex items-center justify-center font-extrabold text-xl shadow-inner">
+          🌿
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sage text-mint">ЄВІ Prep • B1–B2</span>
+            <span class="text-xs text-mint/80 hidden sm:inline">3 Students • Interactive Board</span>
+          </div>
+          <h1 class="text-sm sm:text-lg font-bold leading-tight">Environment, Nature & Global Issues</h1>
+        </div>
+      </div>
+
+      <!-- 60-Minute Lesson Pacing Timer -->
+      <div class="flex items-center gap-2 bg-sage/70 px-3 py-1.5 rounded-xl border border-mint/20">
+        <span class="text-xs uppercase tracking-wider text-mint font-semibold hidden md:inline">Lesson Timer:</span>
+        <span id="timer-display" class="font-mono text-lg sm:text-xl font-bold text-white tracking-wider">60:00</span>
+        <button id="timer-toggle-btn" onclick="toggleTimer()" class="ml-1 px-2.5 py-1 rounded-lg bg-mint text-forest hover:bg-white text-xs font-bold transition cursor-pointer">
+          Start
+        </button>
+        <button onclick="resetTimer()" title="Reset to 60:00" class="px-2 py-1 rounded-lg bg-forest/60 hover:bg-forest text-mint text-xs font-semibold transition cursor-pointer">
+          ↺
+        </button>
+      </div>
+
+      <!-- Teacher Mode Toggle -->
+      <div class="flex items-center gap-2">
+        <button id="teacher-mode-btn" onclick="toggleTeacherMode()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-amber-400/60 bg-amber-600/20 text-amber-200 hover:bg-amber-600 hover:text-white transition cursor-pointer">
+          <span id="teacher-icon">🎓</span>
+          <span id="teacher-label">Teacher Mode: OFF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 60-Minute Visual Pacing Bar -->
+    <div class="bg-sage/40 border-t border-sage/60">
+      <div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center gap-2 text-[11px] text-mint/90 overflow-x-auto">
+        <span class="font-semibold shrink-0">60-Min Pacing:</span>
+        <div class="flex-1 grid grid-cols-5 gap-1.5 min-w-[460px]">
+          <button onclick="switchStage(1)" class="text-left px-2 py-0.5 rounded bg-forest/60 hover:bg-forest transition truncate">1. Lead-in (7m)</button>
+          <button onclick="switchStage(2)" class="text-left px-2 py-0.5 rounded bg-forest/60 hover:bg-forest transition truncate">2. EVI Reading (18m)</button>
+          <button onclick="switchStage(3)" class="text-left px-2 py-0.5 rounded bg-forest/60 hover:bg-forest transition truncate">3. Vocab & Go (12m)</button>
+          <button onclick="switchStage(4)" class="text-left px-2 py-0.5 rounded bg-forest/60 hover:bg-forest transition truncate">4. Passive & CCQs (13m)</button>
+          <button onclick="switchStage(5)" class="text-left px-2 py-0.5 rounded bg-forest/60 hover:bg-forest transition truncate">5. EVI Cloze (10m)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STAGE NAVIGATION TABS -->
+  <nav class="bg-white/90 backdrop-blur border-b border-gray-200 sticky top-[96px] sm:top-[100px] z-40">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2 overflow-x-auto">
+      <div class="flex items-center gap-2">
+        <button id="tab-1" onclick="switchStage(1)" class="tab-btn tab-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          Stage 1 • Warm-up (7m)
+        </button>
+        <button id="tab-2" onclick="switchStage(2)" class="tab-btn bg-sand text-forest hover:bg-mint/60 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          Stage 2 • Reading Matching (18m)
+        </button>
+        <button id="tab-3" onclick="switchStage(3)" class="tab-btn bg-sand text-forest hover:bg-mint/60 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          Stage 3 • Exam Vocab (12m)
+        </button>
+        <button id="tab-4" onclick="switchStage(4)" class="tab-btn bg-sand text-forest hover:bg-mint/60 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          Stage 4 • Passive & CCQs (13m)
+        </button>
+        <button id="tab-5" onclick="switchStage(5)" class="tab-btn bg-sand text-forest hover:bg-mint/60 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer">
+          Stage 5 • EVI Cloze & HW (10m)
+        </button>
+      </div>
+      <button onclick="showAllStages()" id="view-all-btn" class="px-3 py-2 rounded-xl text-xs font-semibold border border-sage text-sage hover:bg-mint/40 whitespace-nowrap transition cursor-pointer">
+        View All Stages
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-10">
+
+    <!-- =================================================================== -->
+    <!-- STAGE 1: WARM-UP & ECO-LEAD-IN (7 MINS)                             -->
+    <!-- =================================================================== -->
+    <section id="stage-1" class="stage-section space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-emerald-900/10">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 pb-5 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-mint text-forest text-xs font-extrabold uppercase tracking-wider mb-2">
+              Stage 1 • 7 Minutes • Speaking & Grammar Bridge
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Warm-up & Eco-Lead-in</h2>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 text-xs text-amber-900 max-w-sm">
+            <span class="font-bold text-amberExam">🎯 Group Strategy (3 Students):</span> Assign 1 question per student to initiate discussion, then invite the other two to agree/disagree.
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div class="bg-sand rounded-2xl p-5 border border-sage/20 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-lg bg-forest text-white font-bold flex items-center justify-center text-sm">1</span>
+                <span class="text-xs font-semibold text-sage uppercase">Local Context</span>
+              </div>
+              <p class="text-base font-semibold text-gray-800 leading-relaxed">
+                What endangered species exist in Ukraine, and why are their natural habitats threatened?
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-200/80">
+              <p class="text-xs text-gray-500"><span class="font-semibold text-sage">Useful prompts:</span> Carpathian lynx, European bison, deforestation, poaching, war impact.</p>
+              <div class="teacher-only mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                <strong>Teacher Tip:</strong> Elicit words like <em>species, habitat, threatened</em> directly from their answers before Stage 2.
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-sand rounded-2xl p-5 border border-sage/20 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-lg bg-forest text-white font-bold flex items-center justify-center text-sm">2</span>
+                <span class="text-xs font-semibold text-sage uppercase">Critical Thinking</span>
+              </div>
+              <p class="text-base font-semibold text-gray-800 leading-relaxed">
+                Who is more responsible for climate change: big corporations or individual consumers?
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-200/80">
+              <p class="text-xs text-gray-500"><span class="font-semibold text-sage">Useful prompts:</span> carbon footprint, industrial waste, eco-friendly habits, greenwashing.</p>
+              <div class="teacher-only mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                <strong>Teacher Tip:</strong> Encourage EVI opinion linkers: <em>From my perspective, To a certain extent, It is undeniable that...</em>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Bridge to Passive Voice -->
+          <div class="bg-mint/40 rounded-2xl p-5 border-2 border-sage flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-lg bg-amberExam text-white font-bold flex items-center justify-center text-sm">3</span>
+                <span class="text-xs font-extrabold text-amberExam uppercase">Grammar Bridge</span>
+              </div>
+              <p class="text-sm font-medium text-gray-700 mb-2">Look at this sentence from today's text:</p>
+              <blockquote class="p-3 rounded-xl bg-white border-l-4 border-forest font-bold text-forest text-sm mb-3">
+                "Animal habitats are destroyed by pollution."
+              </blockquote>
+              <p class="text-sm font-semibold text-gray-800">
+                Why did the author put <span class="underline decoration-amberExam decoration-2">"Animal habitats"</span> first instead of <span class="underline decoration-sage decoration-2">"Pollution"</span>?
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sage/20">
+              <button onclick="toggleReveal('bridge-answer')" class="text-xs font-bold text-forest hover:text-sage underline cursor-pointer">
+                Reveal Insight →
+              </button>
+              <div id="bridge-answer" class="hidden mt-2 p-2.5 rounded-xl bg-white text-xs text-gray-700 border border-sage/30">
+                Because in ecology & academic texts, the <strong>victim / affected object</strong> (animal habitats) is the main topic of interest! That is why <strong>Passive Voice</strong> is everywhere on the EVI.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 2: EVI READING STRATEGY & MATCHING TASK (18 MINS)             -->
+    <!-- =================================================================== -->
+    <section id="stage-2" class="stage-section space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-emerald-900/10">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 pb-5 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-mint text-forest text-xs font-extrabold uppercase tracking-wider mb-2">
+              Stage 2 • 18 Minutes • EVI Reading Task (Matching Headings)
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">The Future of the World's Endangered Species</h2>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300">
+            ⚠️ 5 Paragraphs • 8 Headings (3 Extra!)
+          </span>
+        </div>
+
+        <!-- EVI Exam Strategy Box -->
+        <div class="bg-amber-50/90 border-l-4 border-amberExam rounded-2xl p-5 mb-8">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">💡</span>
+            <div>
+              <h3 class="font-bold text-amber-900 text-sm uppercase tracking-wider mb-1.5">EVI Exam Strategy — Matching Headings</h3>
+              <ul class="text-xs sm:text-sm text-amber-950 space-y-1 list-disc list-inside">
+                <li><strong>Predict first:</strong> Read the headings (A–H) and predict what keywords or ideas belong to each one before reading the text.</li>
+                <li><strong>Focus on the main idea, not single words:</strong> Distractors often repeat one word from a paragraph to trap you.</li>
+                <li><strong>Eliminate the 3 extras:</strong> After matching 1–5, verify why the remaining 3 headings do NOT match any paragraph.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Layout: Reading Passage + Interactive Dropdown Matching -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: Reading Passage (7 cols) -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="p-4 rounded-2xl bg-forest text-white text-center font-serif text-xl font-bold tracking-wide shadow">
+              THE FUTURE OF THE WORLD'S ENDANGERED SPECIES
+            </div>
+
+            <!-- Paragraph 1 -->
+            <div class="p-5 rounded-2xl bg-sand border border-gray-200 hover:border-sage transition">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-forest text-white font-bold text-xs">Paragraph 1</span>
+                <select id="match-1" class="match-select bg-white border border-sage text-forest text-xs sm:text-sm font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-forest">
+                  <option value="">-- Choose Heading (A–H) --</option>
+                  <option value="A">A. All species are important</option>
+                  <option value="B">B. No turning back</option>
+                  <option value="C">C. Shocking statistics</option>
+                  <option value="D">D. International agreements may help</option>
+                  <option value="E">E. What makes a species endangered?</option>
+                  <option value="F">F. Ways to help</option>
+                  <option value="G">G. Funding for environmental projects</option>
+                  <option value="H">H. Harm caused by people</option>
+                </select>
+              </div>
+              <p class="text-gray-800 text-sm sm:text-base leading-relaxed">
+                An endangered <mark class="bg-mint/80 px-1 rounded font-semibold text-forest">species</mark> is a species that is at risk of becoming extinct. It might be at risk because its territory is threatened, or because there are very few mature individuals left.
+              </p>
+              <div id="feedback-match-1" class="hidden mt-3 text-xs p-2.5 rounded-xl"></div>
+            </div>
+
+            <!-- Paragraph 2 -->
+            <div class="p-5 rounded-2xl bg-sand border border-gray-200 hover:border-sage transition">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-forest text-white font-bold text-xs">Paragraph 2</span>
+                <select id="match-2" class="match-select bg-white border border-sage text-forest text-xs sm:text-sm font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-forest">
+                  <option value="">-- Choose Heading (A–H) --</option>
+                  <option value="A">A. All species are important</option>
+                  <option value="B">B. No turning back</option>
+                  <option value="C">C. Shocking statistics</option>
+                  <option value="D">D. International agreements may help</option>
+                  <option value="E">E. What makes a species endangered?</option>
+                  <option value="F">F. Ways to help</option>
+                  <option value="G">G. Funding for environmental projects</option>
+                  <option value="H">H. Harm caused by people</option>
+                </select>
+              </div>
+              <p class="text-gray-800 text-sm sm:text-base leading-relaxed">
+                The natural extinction rate would be 1–5 species per year. The current rate could be as high as 2,000 per year. There are at least 25,000 species in danger of extinction right now.
+              </p>
+              <div id="feedback-match-2" class="hidden mt-3 text-xs p-2.5 rounded-xl"></div>
+            </div>
+
+            <!-- Paragraph 3 -->
+            <div class="p-5 rounded-2xl bg-sand border border-gray-200 hover:border-sage transition">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-forest text-white font-bold text-xs">Paragraph 3</span>
+                <select id="match-3" class="match-select bg-white border border-sage text-forest text-xs sm:text-sm font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-forest">
+                  <option value="">-- Choose Heading (A–H) --</option>
+                  <option value="A">A. All species are important</option>
+                  <option value="B">B. No turning back</option>
+                  <option value="C">C. Shocking statistics</option>
+                  <option value="D">D. International agreements may help</option>
+                  <option value="E">E. What makes a species endangered?</option>
+                  <option value="F">F. Ways to help</option>
+                  <option value="G">G. Funding for environmental projects</option>
+                  <option value="H">H. Harm caused by people</option>
+                </select>
+              </div>
+              <p class="text-gray-800 text-sm sm:text-base leading-relaxed">
+                Every species plays a part in the global <mark class="bg-mint/80 px-1 rounded font-semibold text-forest">ecosystem</mark>. They also provide humans with food, medicines and materials for building and clothing. Moreover, they all have their own unique value and beauty.
+              </p>
+              <div id="feedback-match-3" class="hidden mt-3 text-xs p-2.5 rounded-xl"></div>
+            </div>
+
+            <!-- Paragraph 4 -->
+            <div class="p-5 rounded-2xl bg-sand border border-gray-200 hover:border-sage transition">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-forest text-white font-bold text-xs">Paragraph 4</span>
+                <select id="match-4" class="match-select bg-white border border-sage text-forest text-xs sm:text-sm font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-forest">
+                  <option value="">-- Choose Heading (A–H) --</option>
+                  <option value="A">A. All species are important</option>
+                  <option value="B">B. No turning back</option>
+                  <option value="C">C. Shocking statistics</option>
+                  <option value="D">D. International agreements may help</option>
+                  <option value="E">E. What makes a species endangered?</option>
+                  <option value="F">F. Ways to help</option>
+                  <option value="G">G. Funding for environmental projects</option>
+                  <option value="H">H. Harm caused by people</option>
+                </select>
+              </div>
+              <p class="text-gray-800 text-sm sm:text-base leading-relaxed">
+                Humans are to blame for the problem. Animal <mark class="bg-mint/80 px-1 rounded font-semibold text-forest">habitats</mark> are destroyed by <mark class="bg-mint/80 px-1 rounded font-semibold text-forest">pollution</mark> and climate change. Humans have also <mark class="bg-mint/80 px-1 rounded font-semibold text-forest">hunted</mark> or fished many animals so much that the populations cannot recover by <mark class="bg-mint/80 px-1 rounded font-semibold text-forest">reproduction</mark>.
+              </p>
+              <div id="feedback-match-4" class="hidden mt-3 text-xs p-2.5 rounded-xl"></div>
+            </div>
+
+            <!-- Paragraph 5 -->
+            <div class="p-5 rounded-2xl bg-sand border border-gray-200 hover:border-sage transition">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-forest text-white font-bold text-xs">Paragraph 5</span>
+                <select id="match-5" class="match-select bg-white border border-sage text-forest text-xs sm:text-sm font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-forest">
+                  <option value="">-- Choose Heading (A–H) --</option>
+                  <option value="A">A. All species are important</option>
+                  <option value="B">B. No turning back</option>
+                  <option value="C">C. Shocking statistics</option>
+                  <option value="D">D. International agreements may help</option>
+                  <option value="E">E. What makes a species endangered?</option>
+                  <option value="F">F. Ways to help</option>
+                  <option value="G">G. Funding for environmental projects</option>
+                  <option value="H">H. Harm caused by people</option>
+                </select>
+              </div>
+              <p class="text-gray-800 text-sm sm:text-base leading-relaxed">
+                If we don't want extinction to go on at its current rate, we need to support the organizations that are working to <mark class="bg-mint/80 px-1 rounded font-semibold text-forest">conserve</mark> endangered species and their natural habitats. We also need to stop buying products that damage the environment. This will help to preserve the diversity of life on our planet.
+              </p>
+              <div id="feedback-match-5" class="hidden mt-3 text-xs p-2.5 rounded-xl"></div>
+            </div>
+          </div>
+
+          <!-- Right: Headings Reference & Explanation Panel (5 cols) -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-forest text-white rounded-2xl p-5 shadow-md">
+              <h3 class="font-bold text-base mb-3 flex items-center gap-2">
+                <span>📋</span> Headings List (A–H)
+              </h3>
+              <ul class="space-y-2 text-sm">
+                <li class="p-2 rounded-xl bg-sage/50 flex justify-between"><span><strong>A</strong> All species are important</span> <span class="teacher-inline text-xs bg-mint text-forest px-2 py-0.5 rounded font-bold">→ Para 3</span></li>
+                <li class="p-2 rounded-xl bg-sage/50 flex justify-between"><span><strong>B</strong> No turning back</span> <span class="teacher-inline text-xs bg-amber-300 text-amber-950 px-2 py-0.5 rounded font-bold">EXTRA</span></li>
+                <li class="p-2 rounded-xl bg-sage/50 flex justify-between"><span><strong>C</strong> Shocking statistics</span> <span class="teacher-inline text-xs bg-mint text-forest px-2 py-0.5 rounded font-bold">→ Para 2</span></li>
+                <li class="p-2 rounded-xl bg-sage/50 flex justify-between"><span><strong>D</strong> International agreements may help</span> <span class="teacher-inline text-xs bg-amber-300 text-amber-950 px-2 py-0.5 rounded font-bold">EXTRA</span></li>
+                <li class="p-2 rounded-xl bg-sage/50 flex justify-between"><span><strong>E</strong> What makes a species endangered?</span> <span class="teacher-inline text-xs bg-mint text-forest px-2 py-0.5 rounded font-bold">→ Para 1</span></li>
+                <li class="p-2 rounded-xl bg-sage/50 flex justify-between"><span><strong>F</strong> Ways to help</span> <span class="teacher-inline text-xs bg-mint text-forest px-2 py-0.5 rounded font-bold">→ Para 5</span></li>
+                <li class="p-2 rounded-xl bg-sage/50 flex justify-between"><span><strong>G</strong> Funding for environmental projects</span> <span class="teacher-inline text-xs bg-amber-300 text-amber-950 px-2 py-0.5 rounded font-bold">EXTRA</span></li>
+                <li class="p-2 rounded-xl bg-sage/50 flex justify-between"><span><strong>H</strong> Harm caused by people</span> <span class="teacher-inline text-xs bg-mint text-forest px-2 py-0.5 rounded font-bold">→ Para 4</span></li>
+              </ul>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                <button onclick="checkReadingMatching()" class="flex-1 bg-mint text-forest hover:bg-white font-bold py-2.5 px-4 rounded-xl text-sm transition shadow cursor-pointer">
+                  ✓ Check Answers
+                </button>
+                <button onclick="resetReadingMatching()" class="bg-sage hover:bg-sage/80 text-white font-semibold py-2.5 px-3 rounded-xl text-sm transition cursor-pointer">
+                  Reset
+                </button>
+              </div>
+              <div id="reading-score-box" class="hidden mt-4 p-3 rounded-xl bg-white/10 text-sm font-bold text-center"></div>
+            </div>
+
+            <!-- Detailed Distractor & Trap Analysis (Shown after checking or in Teacher Mode) -->
+            <div id="distractor-analysis" class="teacher-only bg-amber-50 border border-amber-200 rounded-2xl p-5 text-xs text-amber-950 space-y-2">
+              <h4 class="font-bold text-sm text-amber-900">🔍 Why are B, D, and G traps?</h4>
+              <p><strong>B (No turning back):</strong> Trap! Para 5 says we CAN preserve diversity if we act now—not that it's too late.</p>
+              <p><strong>D (International agreements):</strong> Not mentioned anywhere in the text (classic EVI "not given" distractor).</p>
+              <p><strong>G (Funding for environmental projects):</strong> Trap! Para 5 says "support organizations", which sounds like funding, but doesn't mention financial funding specifically.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 3: HIGH-FREQUENCY EXAM VOCABULARY & PHRASAL VERBS (12 MINS)   -->
+    <!-- =================================================================== -->
+    <section id="stage-3" class="stage-section space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-emerald-900/10">
+        <div class="border-b border-gray-100 pb-5 mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-mint text-forest text-xs font-extrabold uppercase tracking-wider mb-2">
+            Stage 3 • 12 Minutes • Words in Context, Prepositions & Phrasal Verbs
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">High-Frequency Exam Vocabulary</h2>
+        </div>
+
+        <!-- PART A: Words in Context -->
+        <div class="mb-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-lg font-bold text-forest">Part A: Words in Context (From the Reading Passage)</h3>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-mint text-forest font-bold">habitat</span>
+              <span class="px-2.5 py-1 rounded-lg bg-mint text-forest font-bold">pollution</span>
+              <span class="px-2.5 py-1 rounded-lg bg-mint text-forest font-bold">species</span>
+              <span class="px-2.5 py-1 rounded-lg bg-mint text-forest font-bold">hunted</span>
+              <span class="px-2.5 py-1 rounded-lg bg-mint text-forest font-bold">reproduce</span>
+              <span class="px-2.5 py-1 rounded-lg bg-mint text-forest font-bold">conserve</span>
+              <span class="px-2.5 py-1 rounded-lg bg-mint text-forest font-bold">ecosystem</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 bg-sand p-5 rounded-2xl border border-gray-200">
+            <!-- 1 -->
+            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
+              <span class="font-bold text-forest w-6">1.</span>
+              <span>The bamboo forests of western China are the natural</span>
+              <select id="vocab-1" class="bg-white border border-sage rounded-lg px-2.5 py-1 font-semibold text-forest text-sm">
+                <option value="">[choose]</option>
+                <option value="habitat">habitat</option>
+                <option value="pollution">pollution</option>
+                <option value="species">species</option>
+                <option value="hunted">hunted</option>
+                <option value="reproduce">reproduce</option>
+                <option value="conserve">conserve</option>
+                <option value="ecosystem">ecosystem</option>
+              </select>
+              <span>of the panda.</span>
+              <span id="vfb-1" class="text-xs font-bold"></span>
+            </div>
+
+            <!-- 2 -->
+            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
+              <span class="font-bold text-forest w-6">2.</span>
+              <select id="vocab-2" class="bg-white border border-sage rounded-lg px-2.5 py-1 font-semibold text-forest text-sm">
+                <option value="">[choose]</option>
+                <option value="habitat">Habitat</option>
+                <option value="pollution">Pollution</option>
+                <option value="species">Species</option>
+                <option value="hunted">Hunted</option>
+                <option value="reproduce">Reproduce</option>
+                <option value="conserve">Conserve</option>
+                <option value="ecosystem">Ecosystem</option>
+              </select>
+              <span>of our seas and oceans by land waste is a huge problem for marine life.</span>
+              <span id="vfb-2" class="text-xs font-bold"></span>
+            </div>
+
+            <!-- 3 -->
+            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
+              <span class="font-bold text-forest w-6">3.</span>
+              <span>There are two</span>
+              <select id="vocab-3" class="bg-white border border-sage rounded-lg px-2.5 py-1 font-semibold text-forest text-sm">
+                <option value="">[choose]</option>
+                <option value="habitat">habitat</option>
+                <option value="pollution">pollution</option>
+                <option value="species">species</option>
+                <option value="hunted">hunted</option>
+                <option value="reproduce">reproduce</option>
+                <option value="conserve">conserve</option>
+                <option value="ecosystem">ecosystem</option>
+              </select>
+              <span>of elephants: African and Asian.</span>
+              <span id="vfb-3" class="text-xs font-bold"></span>
+            </div>
+
+            <!-- 4 -->
+            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
+              <span class="font-bold text-forest w-6">4.</span>
+              <span>Tigers are</span>
+              <select id="vocab-4" class="bg-white border border-sage rounded-lg px-2.5 py-1 font-semibold text-forest text-sm">
+                <option value="">[choose]</option>
+                <option value="habitat">habitat</option>
+                <option value="pollution">pollution</option>
+                <option value="species">species</option>
+                <option value="hunted">hunted</option>
+                <option value="reproduce">reproduce</option>
+                <option value="conserve">conserve</option>
+                <option value="ecosystem">ecosystem</option>
+              </select>
+              <span>illegally because every part of their body can be sold.</span>
+              <span id="vfb-4" class="text-xs font-bold"></span>
+            </div>
+
+            <!-- 5 -->
+            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
+              <span class="font-bold text-forest w-6">5.</span>
+              <span>Female gorillas usually begin to</span>
+              <select id="vocab-5" class="bg-white border border-sage rounded-lg px-2.5 py-1 font-semibold text-forest text-sm">
+                <option value="">[choose]</option>
+                <option value="habitat">habitat</option>
+                <option value="pollution">pollution</option>
+                <option value="species">species</option>
+                <option value="hunted">hunted</option>
+                <option value="reproduce">reproduce</option>
+                <option value="conserve">conserve</option>
+                <option value="ecosystem">ecosystem</option>
+              </select>
+              <span>at the age of ten and they usually have one baby every four years.</span>
+              <span id="vfb-5" class="text-xs font-bold"></span>
+            </div>
+
+            <!-- 6 -->
+            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
+              <span class="font-bold text-forest w-6">6.</span>
+              <span>If we don't</span>
+              <select id="vocab-6" class="bg-white border border-sage rounded-lg px-2.5 py-1 font-semibold text-forest text-sm">
+                <option value="">[choose]</option>
+                <option value="habitat">habitat</option>
+                <option value="pollution">pollution</option>
+                <option value="species">species</option>
+                <option value="hunted">hunted</option>
+                <option value="reproduce">reproduce</option>
+                <option value="conserve">conserve</option>
+                <option value="ecosystem">ecosystem</option>
+              </select>
+              <span>these islands, many animals will disappear for ever.</span>
+              <span id="vfb-6" class="text-xs font-bold"></span>
+            </div>
+
+            <!-- 7 -->
+            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
+              <span class="font-bold text-forest w-6">7.</span>
+              <span>There is more diversity of animal and plant life in rainforests than in any other kind of</span>
+              <select id="vocab-7" class="bg-white border border-sage rounded-lg px-2.5 py-1 font-semibold text-forest text-sm">
+                <option value="">[choose]</option>
+                <option value="habitat">habitat</option>
+                <option value="pollution">pollution</option>
+                <option value="species">species</option>
+                <option value="hunted">hunted</option>
+                <option value="reproduce">reproduce</option>
+                <option value="conserve">conserve</option>
+                <option value="ecosystem">ecosystem</option>
+              </select>
+              <span>.</span>
+              <span id="vfb-7" class="text-xs font-bold"></span>
+            </div>
+
+            <div class="pt-3 flex items-center gap-3">
+              <button onclick="checkVocabPartA()" class="bg-forest hover:bg-sage text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+                Check Words in Context
+              </button>
+              <span id="vocab-a-score" class="text-sm font-bold text-forest"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART B: Prepositional Phrases & Phrasal Verbs with GO -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Prepositional Phrases (at ... of) -->
+          <div class="bg-sand p-5 rounded-2xl border border-gray-200 space-y-3">
+            <h3 class="text-base font-bold text-forest">Part B1: Prepositional Phrases (<code class="bg-mint px-1.5 py-0.5 rounded">at ... of</code>)</h3>
+            <p class="text-xs text-gray-600">Select the right phrase (modeled on <em>"at risk of"</em>):</p>
+
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div>
+                1. It is estimated that we are destroying forests
+                <select id="prep-1" class="bg-white border border-sage rounded-lg px-2 py-0.5 font-semibold text-forest">
+                  <option value="">...</option>
+                  <option value="at the rate of">at the rate of</option>
+                  <option value="at the front of">at the front of</option>
+                  <option value="at the thought of">at the thought of</option>
+                  <option value="at the age of">at the age of</option>
+                  <option value="at the time of">at the time of</option>
+                  <option value="at the beginning of">at the beginning of</option>
+                </select>
+                13 million hectares each year. <span id="pfb-1" class="font-bold"></span>
+              </div>
+              <div>
+                2. The tiger has some small teeth
+                <select id="prep-2" class="bg-white border border-sage rounded-lg px-2 py-0.5 font-semibold text-forest">
+                  <option value="">...</option>
+                  <option value="at the rate of">at the rate of</option>
+                  <option value="at the front of">at the front of</option>
+                  <option value="at the thought of">at the thought of</option>
+                  <option value="at the age of">at the age of</option>
+                  <option value="at the time of">at the time of</option>
+                  <option value="at the beginning of">at the beginning of</option>
+                </select>
+                its mouth. <span id="pfb-2" class="font-bold"></span>
+              </div>
+              <div>
+                3. I feel sad
+                <select id="prep-3" class="bg-white border border-sage rounded-lg px-2 py-0.5 font-semibold text-forest">
+                  <option value="">...</option>
+                  <option value="at the rate of">at the rate of</option>
+                  <option value="at the front of">at the front of</option>
+                  <option value="at the thought of">at the thought of</option>
+                  <option value="at the age of">at the age of</option>
+                  <option value="at the time of">at the time of</option>
+                  <option value="at the beginning of">at the beginning of</option>
+                </select>
+                a lot of animals becoming extinct. <span id="pfb-3" class="font-bold"></span>
+              </div>
+              <div>
+                4. I had my first pet
+                <select id="prep-4" class="bg-white border border-sage rounded-lg px-2 py-0.5 font-semibold text-forest">
+                  <option value="">...</option>
+                  <option value="at the rate of">at the rate of</option>
+                  <option value="at the front of">at the front of</option>
+                  <option value="at the thought of">at the thought of</option>
+                  <option value="at the age of">at the age of</option>
+                  <option value="at the time of">at the time of</option>
+                  <option value="at the beginning of">at the beginning of</option>
+                </select>
+                six. <span id="pfb-4" class="font-bold"></span>
+              </div>
+              <div>
+                5. There were many large mammals
+                <select id="prep-5" class="bg-white border border-sage rounded-lg px-2 py-0.5 font-semibold text-forest">
+                  <option value="">...</option>
+                  <option value="at the rate of">at the rate of</option>
+                  <option value="at the front of">at the front of</option>
+                  <option value="at the thought of">at the thought of</option>
+                  <option value="at the age of">at the age of</option>
+                  <option value="at the time of">at the time of</option>
+                  <option value="at the beginning of">at the beginning of</option>
+                </select>
+                the last Ice Age. <span id="pfb-5" class="font-bold"></span>
+              </div>
+              <div>
+                6. There are some useful facts
+                <select id="prep-6" class="bg-white border border-sage rounded-lg px-2 py-0.5 font-semibold text-forest">
+                  <option value="">...</option>
+                  <option value="at the rate of">at the rate of</option>
+                  <option value="at the front of">at the front of</option>
+                  <option value="at the thought of">at the thought of</option>
+                  <option value="at the age of">at the age of</option>
+                  <option value="at the time of">at the time of</option>
+                  <option value="at the beginning of">at the beginning of</option>
+                </select>
+                the article. <span id="pfb-6" class="font-bold"></span>
+              </div>
+            </div>
+            <button onclick="checkPrepPhrases()" class="bg-forest hover:bg-sage text-white font-bold px-4 py-2 rounded-xl text-xs transition cursor-pointer">
+              Check Prepositions
+            </button>
+          </div>
+
+          <!-- Phrasal Verbs with GO -->
+          <div class="bg-sand p-5 rounded-2xl border border-gray-200 space-y-3">
+            <h3 class="text-base font-bold text-forest">Part B2: Phrasal Verbs with <code class="bg-mint px-1.5 py-0.5 rounded">GO</code></h3>
+            <p class="text-xs text-gray-600">Replace the underlined meaning with the correct phrasal verb form:</p>
+
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div>
+                1. I love pasta, so I'm going to <u class="decoration-amberExam">choose</u>
+                <select id="go-1" class="bg-white border border-sage rounded-lg px-2 py-0.5 font-semibold text-forest">
+                  <option value="">...</option>
+                  <option value="go for">go for</option>
+                  <option value="gone through">gone through</option>
+                  <option value="went out">went out</option>
+                  <option value="went away">went away</option>
+                  <option value="went on">went on</option>
+                </select>
+                the lasagne. <span id="gfb-1" class="font-bold"></span>
+              </div>
+              <div>
+                2. She has <u class="decoration-amberExam">experienced</u>
+                <select id="go-2" class="bg-white border border-sage rounded-lg px-2 py-0.5 font-semibold text-forest">
+                  <option value="">...</option>
+                  <option value="go for">go for</option>
+                  <option value="gone through">gone through</option>
+                  <option value="went out">went out</option>
+                  <option value="went away">went away</option>
+                  <option value="went on">went on</option>
+                </select>
+                a difficult time in the past six months. <span id="gfb-2" class="font-bold"></span>
+              </div>
+              <div>
+                3. When the fire <u class="decoration-amberExam">stopped burning</u>
+                <select id="go-3" class="bg-white border border-sage rounded-lg px-2 py-0.5 font-semibold text-forest">
+                  <option value="">...</option>
+                  <option value="go for">go for</option>
+                  <option value="gone through">gone through</option>
+                  <option value="went out">went out</option>
+                  <option value="went away">went away</option>
+                  <option value="went on">went on</option>
+                </select>
+                , the room quickly became cold. <span id="gfb-3" class="font-bold"></span>
+              </div>
+              <div>
+                4. Jack came to see my sister, but she wasn't here, so he <u class="decoration-amberExam">left</u>
+                <select id="go-4" class="bg-white border border-sage rounded-lg px-2 py-0.5 font-semibold text-forest">
+                  <option value="">...</option>
+                  <option value="go for">go for</option>
+                  <option value="gone through">gone through</option>
+                  <option value="went out">went out</option>
+                  <option value="went away">went away</option>
+                  <option value="went on">went on</option>
+                </select>. <span id="gfb-4" class="font-bold"></span>
+              </div>
+              <div>
+                5. They <u class="decoration-amberExam">continued</u>
+                <select id="go-5" class="bg-white border border-sage rounded-lg px-2 py-0.5 font-semibold text-forest">
+                  <option value="">...</option>
+                  <option value="go for">go for</option>
+                  <option value="gone through">gone through</option>
+                  <option value="went out">went out</option>
+                  <option value="went away">went away</option>
+                  <option value="went on">went on</option>
+                </select>
+                writing to each other for years. <span id="gfb-5" class="font-bold"></span>
+              </div>
+            </div>
+            <button onclick="checkGoPhrasal()" class="bg-forest hover:bg-sage text-white font-bold px-4 py-2 rounded-xl text-xs transition cursor-pointer">
+              Check Phrasal Verbs
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 4: GRAMMAR FOCUS — PASSIVE VOICE & CAUSATIVE + CCQs (13 MINS) -->
+    <!-- =================================================================== -->
+    <section id="stage-4" class="stage-section space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-emerald-900/10">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 pb-5 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-mint text-forest text-xs font-extrabold uppercase tracking-wider mb-2">
+              Stage 4 • 13 Minutes • Grammar System & Concept Checking
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Passive Voice & Causative <code class="text-sage">have something done</code></h2>
+          </div>
+          <div class="bg-forest text-mint px-4 py-2 rounded-2xl text-xs font-bold">
+            Golden Formula: <span class="text-white underline">BE (in needed tense) + V3 / -ed</span>
+          </div>
+        </div>
+
+        <!-- 5 Visual Comparison Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+          <!-- Present Simple Passive -->
+          <div class="p-5 rounded-2xl bg-sand border border-sage/30">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase text-sage">1. Present Simple Passive</span>
+              <span class="text-xs bg-mint text-forest px-2 py-0.5 rounded-lg font-mono font-bold">am/is/are + V3</span>
+            </div>
+            <p class="text-sm font-semibold text-gray-800 mb-1.5">"Habitats <span class="text-forest underline">are destroyed</span> by pollution."</p>
+            <p class="text-xs text-gray-500">Use for regular facts, scientific truths, and ongoing environmental processes.</p>
+          </div>
+
+          <!-- Past Simple Passive -->
+          <div class="p-5 rounded-2xl bg-sand border border-sage/30">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase text-sage">2. Past Simple Passive</span>
+              <span class="text-xs bg-mint text-forest px-2 py-0.5 rounded-lg font-mono font-bold">was/were + V3</span>
+            </div>
+            <p class="text-sm font-semibold text-gray-800 mb-1.5">"The national park <span class="text-forest underline">was founded</span> in 1995."</p>
+            <p class="text-xs text-gray-500">Use for completed historical events or actions at a finished past time.</p>
+          </div>
+
+          <!-- Future Simple Passive -->
+          <div class="p-5 rounded-2xl bg-sand border border-sage/30">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase text-sage">3. Future Simple Passive</span>
+              <span class="text-xs bg-mint text-forest px-2 py-0.5 rounded-lg font-mono font-bold">will be + V3</span>
+            </div>
+            <p class="text-sm font-semibold text-gray-800 mb-1.5">"Rare species <span class="text-forest underline">will be protected</span> by new laws."</p>
+            <p class="text-xs text-gray-500">Use for predictions, promises, and planned ecological reforms.</p>
+          </div>
+
+          <!-- Present Perfect Passive -->
+          <div class="p-5 rounded-2xl bg-sand border border-sage/30">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase text-sage">4. Present Perfect Passive</span>
+              <span class="text-xs bg-mint text-forest px-2 py-0.5 rounded-lg font-mono font-bold">have/has been + V3</span>
+            </div>
+            <p class="text-sm font-semibold text-gray-800 mb-1.5">"Thousands of hectares <span class="text-forest underline">have been cut down</span>."</p>
+            <p class="text-xs text-gray-500">Use when a past action has a visible result or impact right now (<em>recently, so far, already</em>).</p>
+          </div>
+
+          <!-- Causative Have Something Done -->
+          <div class="md:col-span-2 p-5 rounded-2xl bg-amber-50 border-2 border-amberExam/60">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold uppercase text-amberExam">5. Causative Form (EVI High-Yield Trap!)</span>
+              <span class="text-xs bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-lg font-mono font-bold">have / get + OBJECT + V3</span>
+            </div>
+            <p class="text-sm font-semibold text-gray-900 mb-1.5">"The city <span class="text-amberExam underline">had solar panels installed</span> on public buildings."</p>
+            <p class="text-xs text-amber-950">
+              <strong>Meaning:</strong> The city authorities arranged/paid for professional engineers to install them—they didn't climb onto the roof themselves! Note word order: <strong>Object comes BEFORE V3</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE CCQs ACCORDION / FLIP CARDS -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-forest flex items-center gap-2">
+              <span>🧠</span> Concept Checking Questions (CCQs) — Click to Reveal Answers
+            </h3>
+            <span class="text-xs text-gray-500">Ask students orally before clicking!</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- CCQ Set 1 -->
+            <div class="rounded-2xl border border-sage/30 bg-sand overflow-hidden flex flex-col justify-between">
+              <div class="p-4 bg-forest text-white">
+                <span class="text-[11px] uppercase tracking-wider text-mint font-bold">CCQ Set 1 • Active vs Passive</span>
+                <p class="text-xs sm:text-sm font-semibold mt-1">"Pollution destroys habitats." vs "Habitats are destroyed by pollution."</p>
+              </div>
+              <div class="p-4 space-y-3 text-xs sm:text-sm flex-1">
+                <div>
+                  <p class="font-semibold text-gray-800">1) Do both sentences have the exact same factual meaning?</p>
+                  <p class="ccq-ans hidden text-sage font-bold mt-0.5">→ Yes, the real-world event is identical.</p>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800">2) Which sentence puts the focus on the affected nature (habitats)?</p>
+                  <p class="ccq-ans hidden text-sage font-bold mt-0.5">→ The second sentence (Passive Voice).</p>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800">3) Which word introduces the agent/cause in Passive?</p>
+                  <p class="ccq-ans hidden text-sage font-bold mt-0.5">→ "by" (for agent/cause) or "with" (for instruments/tools).</p>
+                </div>
+              </div>
+              <button onclick="toggleCCQ(this)" class="w-full py-2.5 bg-mint/70 hover:bg-mint text-forest font-bold text-xs transition cursor-pointer">
+                Show / Hide CCQ Answers
+              </button>
+            </div>
+
+            <!-- CCQ Set 2 -->
+            <div class="rounded-2xl border border-sage/30 bg-sand overflow-hidden flex flex-col justify-between">
+              <div class="p-4 bg-forest text-white">
+                <span class="text-[11px] uppercase tracking-wider text-mint font-bold">CCQ Set 2 • Present Perfect Passive</span>
+                <p class="text-xs sm:text-sm font-semibold mt-1">"Millions of trees have been planted."</p>
+              </div>
+              <div class="p-4 space-y-3 text-xs sm:text-sm flex-1">
+                <div>
+                  <p class="font-semibold text-gray-800">1) Did the trees plant themselves?</p>
+                  <p class="ccq-ans hidden text-sage font-bold mt-0.5">→ No, volunteers/workers planted them (Passive).</p>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800">2) Do we know the exact date when they were planted?</p>
+                  <p class="ccq-ans hidden text-sage font-bold mt-0.5">→ No, the exact date is not important.</p>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800">3) Can we see the positive result of this action today?</p>
+                  <p class="ccq-ans hidden text-sage font-bold mt-0.5">→ Yes! Present Perfect links past actions to present results.</p>
+                </div>
+              </div>
+              <button onclick="toggleCCQ(this)" class="w-full py-2.5 bg-mint/70 hover:bg-mint text-forest font-bold text-xs transition cursor-pointer">
+                Show / Hide CCQ Answers
+              </button>
+            </div>
+
+            <!-- CCQ Set 3 -->
+            <div class="rounded-2xl border border-amberExam/40 bg-sand overflow-hidden flex flex-col justify-between">
+              <div class="p-4 bg-amberExam text-white">
+                <span class="text-[11px] uppercase tracking-wider text-amber-100 font-bold">CCQ Set 3 • Causative Form</span>
+                <p class="text-xs sm:text-sm font-semibold mt-1">"The eco-center had solar panels installed." vs "The eco-center installed solar panels."</p>
+              </div>
+              <div class="p-4 space-y-3 text-xs sm:text-sm flex-1">
+                <div>
+                  <p class="font-semibold text-gray-800">1) In sentence 1, did the eco-center staff install the panels with their own hands?</p>
+                  <p class="ccq-ans hidden text-amber-800 font-bold mt-0.5">→ No, they hired specialists to do it for them.</p>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800">2) In sentence 2, who physically did the work?</p>
+                  <p class="ccq-ans hidden text-amber-800 font-bold mt-0.5">→ The eco-center team themselves.</p>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800">3) What comes right after "had" in the Causative structure?</p>
+                  <p class="ccq-ans hidden text-amber-800 font-bold mt-0.5">→ The object ("solar panels"), followed by V3 ("installed").</p>
+                </div>
+              </div>
+              <button onclick="toggleCCQ(this)" class="w-full py-2.5 bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs transition cursor-pointer">
+                Show / Hide CCQ Answers
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 5: EVI EXAM PRACTICE — USE OF ENGLISH CLOZE + SPEAKING (10M)  -->
+    <!-- =================================================================== -->
+    <section id="stage-5" class="stage-section space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-emerald-900/10">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 pb-5 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-mint text-forest text-xs font-extrabold uppercase tracking-wider mb-2">
+              Stage 5 • 10 Minutes • EVI Use of English Cloze & Wrap-up
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Exam Practice: Saving Our Forests & Wildlife</h2>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-forest text-mint text-xs font-bold">
+            10 Questions • Combined Grammar & Vocabulary
+          </span>
+        </div>
+
+        <!-- Cloze Text Card -->
+        <div class="bg-sand p-6 rounded-2xl border border-sage/30 mb-6 leading-loose text-sm sm:text-base text-gray-800">
+          <h3 class="font-serif text-xl font-bold text-forest mb-3">Saving Our Forests & Wildlife</h3>
+          <p class="mb-4">
+            In recent decades, global ecosystems <strong class="px-2 py-0.5 rounded bg-mint text-forest">(1) ________</strong> by rapid industrialization and climate change. Every year, vast areas of rainforest <strong class="px-2 py-0.5 rounded bg-mint text-forest">(2) ________</strong> at an alarming <strong class="px-2 py-0.5 rounded bg-mint text-forest">(3) ________</strong> to make way for agriculture. As a result, thousands of rare animal <strong class="px-2 py-0.5 rounded bg-mint text-forest">(4) ________</strong> are now at risk of becoming <strong class="px-2 py-0.5 rounded bg-mint text-forest">(5) ________</strong>.
+          </p>
+          <p>
+            Fortunately, strict environmental laws <strong class="px-2 py-0.5 rounded bg-mint text-forest">(6) ________</strong> last year to stop illegal hunting. In addition, several local communities recently <strong class="px-2 py-0.5 rounded bg-mint text-forest">(7) ________</strong> special wildlife corridors <strong class="px-2 py-0.5 rounded bg-mint text-forest">(8) ________</strong> so that animals can safely move between forest areas to find food and <strong class="px-2 py-0.5 rounded bg-mint text-forest">(9) ________</strong>. Experts believe that if these conservation projects go <strong class="px-2 py-0.5 rounded bg-mint text-forest">(10) ________</strong>, many endangered populations will recover.
+          </p>
+        </div>
+
+        <!-- 10 Multiple Choice Radio Questions Grid -->
+        <div id="cloze-questions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <!-- Populated dynamically via JS for clean interactivity -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button onclick="checkClozeTest()" class="bg-forest hover:bg-sage text-white font-bold px-6 py-3 rounded-2xl text-sm shadow-md transition cursor-pointer">
+            ✓ Check Test & Score
+          </button>
+          <button onclick="resetClozeTest()" class="bg-sand hover:bg-gray-200 text-gray-700 font-semibold px-4 py-3 rounded-2xl text-sm border border-gray-300 transition cursor-pointer">
+            Reset Test
+          </button>
+          <div id="cloze-score-banner" class="hidden px-4 py-2.5 rounded-2xl font-bold text-sm"></div>
+        </div>
+
+        <!-- SPEAKING WRAP-UP & HOMEWORK BOX -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10 pt-8 border-t border-gray-200">
+          <!-- 3-Minute Speaking Wrap-up -->
+          <div class="bg-forest text-white rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-lg bg-mint text-forest text-xs font-extrabold uppercase">3-Min Speaking Wrap-up</span>
+              <span class="text-xs text-mint">EVI Oral Simulation</span>
+            </div>
+            <h4 class="font-serif text-xl font-bold">Eco-Action Pitch</h4>
+            <p class="text-sm text-mint/90 leading-relaxed">
+              Each student takes <strong>60 seconds</strong> to propose one environmental initiative for their city in Ukraine. You must include:
+            </p>
+            <ul class="text-xs space-y-1.5 text-white/95 list-disc list-inside">
+              <li>At least <strong>2 new words</strong> (<em>habitat, conserve, pollution, ecosystem, species</em>).</li>
+              <li><strong>1 Passive Voice sentence</strong> (e.g., <em>"More recycling bins will be placed..."</em>).</li>
+              <li><strong>1 Causative sentence</strong> (e.g., <em>"Schools should have solar panels installed..."</em>).</li>
+            </ul>
+          </div>
+
+          <!-- Homework Summary -->
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberExam text-white text-xs font-extrabold uppercase">Homework Assignment</span>
+              <span class="text-xs font-semibold text-amber-900">Self-Study</span>
+            </div>
+            <h4 class="font-serif text-xl font-bold text-amber-950">Consolidation Tasks</h4>
+            <ol class="text-xs sm:text-sm text-amber-950 space-y-2 list-decimal list-inside">
+              <li><strong>Quizlet Flashcards:</strong> Master all 15 terms from today's lesson (<em>at the rate of, go through, reproduce, conserve, habitat</em>).</li>
+              <li><strong>Grammar Transformation (Active → Passive / Causative):</strong> Rewrite these 5 sentences in your notebook:
+                <ul class="pl-5 mt-1.5 space-y-1 text-xs font-mono bg-white/80 p-3 rounded-xl border border-amber-200 text-gray-800">
+                  <li>1. Poachers hunt rare tigers every year.</li>
+                  <li>2. The government banned single-use plastics in 2023.</li>
+                  <li>3. Volunteers have cleaned the river bank.</li>
+                  <li>4. Engineers will build a wind farm here next year.</li>
+                  <li>5. We hired workers to plant 50 trees in our yard. (Use <em>have</em>)</li>
+                </ul>
+              </li>
+            </ol>
+            <div class="teacher-only p-3 rounded-xl bg-white border border-amber-300 text-xs text-gray-800">
+              <strong>HW Keys:</strong> 1. Rare tigers are hunted every year. 2. Single-use plastics were banned in 2023. 3. The river bank has been cleaned (by volunteers). 4. A wind farm will be built here next year. 5. We had 50 trees planted in our yard.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-forest text-mint/80 text-center py-4 text-xs border-t border-sage">
+    EVI Exam Preparation • Environment, Nature & Global Issues • Designed for Interactive Teaching
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC FOR INTERACTIVITY, TIMER & GRADING -->
+  <script>
+    // =========================================================================
+    // 1. 60-MINUTE LESSON PACING TIMER
+    // =========================================================================
+    let totalSeconds = 60 * 60;
+    let timerInterval = null;
+    let isRunning = false;
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      const display = document.getElementById('timer-display');
+      display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (totalSeconds <= 300) {
+        display.classList.add('text-amber-300');
+      } else {
+        display.classList.remove('text-amber-300');
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        btn.textContent = 'Resume';
+      } else {
+        isRunning = true;
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          if (totalSeconds > 0) {
+            totalSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            isRunning = false;
+            btn.textContent = 'Done';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      totalSeconds = 60 * 60;
+      updateTimerDisplay();
+      document.getElementById('timer-toggle-btn').textContent = 'Start';
+    }
+
+    // =========================================================================
+    // 2. TEACHER MODE TOGGLE & STAGE NAVIGATION
+    // =========================================================================
+    function toggleTeacherMode() {
+      const body = document.body;
+      const btn = document.getElementById('teacher-mode-btn');
+      const label = document.getElementById('teacher-label');
+      body.classList.toggle('teacher-mode');
+      const active = body.classList.contains('teacher-mode');
+      if (active) {
+        label.textContent = 'Teacher Mode: ON';
+        btn.classList.remove('bg-amber-600/20', 'text-amber-200');
+        btn.classList.add('bg-amberExam', 'text-white');
+      } else {
+        label.textContent = 'Teacher Mode: OFF';
+        btn.classList.add('bg-amber-600/20', 'text-amber-200');
+        btn.classList.remove('bg-amberExam', 'text-white');
+      }
+    }
+
+    function switchStage(stageNum) {
+      const sections = document.querySelectorAll('.stage-section');
+      const tabs = document.querySelectorAll('.tab-btn');
+      sections.forEach((sec, idx) => {
+        if (idx + 1 === stageNum) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+      tabs.forEach((tab, idx) => {
+        if (idx + 1 === stageNum) {
+          tab.classList.add('tab-active');
+          tab.classList.remove('bg-sand', 'text-forest');
+        } else {
+          tab.classList.remove('tab-active');
+          tab.classList.add('bg-sand', 'text-forest');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showAllStages() {
+      document.querySelectorAll('.stage-section').forEach(sec => sec.classList.remove('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(tab => {
+        tab.classList.remove('tab-active');
+        tab.classList.add('bg-sand', 'text-forest');
+      });
+    }
+
+    function toggleReveal(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+    }
+
+    function toggleCCQ(btn) {
+      const card = btn.parentElement;
+      const answers = card.querySelectorAll('.ccq-ans');
+      answers.forEach(a => a.classList.toggle('hidden'));
+    }
+
+    // Initialize Stage 1 visible by default
+    switchStage(1);
+
+    // =========================================================================
+    // 3. STAGE 2: READING MATCHING CHECKER
+    // =========================================================================
+    const readingAnswers = {
+      1: {
+        correct: 'E',
+        explanation: 'Paragraph 1 defines what makes a species endangered (territory threatened or few mature individuals left).'
+      },
+      2: {
+        correct: 'C',
+        explanation: 'Paragraph 2 presents alarming numbers: 1–5 natural rate vs. 2,000 per year and 25,000 species in danger.'
+      },
+      3: {
+        correct: 'A',
+        explanation: 'Paragraph 3 explains that every species plays a role in the ecosystem and provides food, medicine, and beauty.'
+      },
+      4: {
+        correct: 'H',
+        explanation: 'Paragraph 4 states "Humans are to blame" and describes destruction of habitats, pollution, and illegal hunting.'
+      },
+      5: {
+        correct: 'F',
+        explanation: 'Paragraph 5 outlines concrete actions we can take: supporting conservation organizations and avoiding harmful products.'
+      }
+    };
+
+    function checkReadingMatching() {
+      let score = 0;
+      for (let i = 1; i <= 5; i++) {
+        const select = document.getElementById(`match-${i}`);
+        const fb = document.getElementById(`feedback-match-${i}`);
+        const val = select.value;
+        fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-red-100', 'text-red-900');
+
+        if (val === readingAnswers[i].correct) {
+          score++;
+          fb.classList.add('bg-emerald-100', 'text-emerald-900');
+          fb.innerHTML = `✅ <strong>Correct (${readingAnswers[i].correct})!</strong> ${readingAnswers[i].explanation}`;
+        } else {
+          fb.classList.add('bg-red-100', 'text-red-900');
+          fb.innerHTML = `❌ <strong>Incorrect.</strong> Correct heading: <strong>${readingAnswers[i].correct}</strong>. ${readingAnswers[i].explanation}`;
+        }
+      }
+
+      const scoreBox = document.getElementById('reading-score-box');
+      scoreBox.classList.remove('hidden');
+      scoreBox.textContent = `Score: ${score} / 5 (${Math.round((score / 5) * 100)}%)`;
+
+      const analysis = document.getElementById('distractor-analysis');
+      analysis.style.display = 'block';
+    }
+
+    function resetReadingMatching() {
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`match-${i}`).value = '';
+        document.getElementById(`feedback-match-${i}`).classList.add('hidden');
+      }
+      document.getElementById('reading-score-box').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 4. STAGE 3: VOCABULARY CHECKERS
+    // =========================================================================
+    function checkVocabPartA() {
+      const keys = ['habitat', 'pollution', 'species', 'hunted', 'reproduce', 'conserve', 'ecosystem'];
+      let score = 0;
+      keys.forEach((ans, idx) => {
+        const sel = document.getElementById(`vocab-${idx + 1}`);
+        const fb = document.getElementById(`vfb-${idx + 1}`);
+        if (sel.value === ans) {
+          score++;
+          fb.textContent = '✓';
+          fb.className = 'text-xs font-bold text-emerald-700';
+        } else {
+          fb.textContent = `✗ (${ans})`;
+          fb.className = 'text-xs font-bold text-red-600';
+        }
+      });
+      document.getElementById('vocab-a-score').textContent = `Score: ${score} / 7`;
+    }
+
+    function checkPrepPhrases() {
+      const keys = [
+        'at the rate of',
+        'at the front of',
+        'at the thought of',
+        'at the age of',
+        'at the time of',
+        'at the beginning of'
+      ];
+      keys.forEach((ans, idx) => {
+        const sel = document.getElementById(`prep-${idx + 1}`);
+        const fb = document.getElementById(`pfb-${idx + 1}`);
+        if (sel.value === ans) {
+          fb.textContent = '✓';
+          fb.className = 'font-bold text-emerald-700';
+        } else {
+          fb.textContent = `✗ (${ans})`;
+          fb.className = 'font-bold text-red-600';
+        }
+      });
+    }
+
+    function checkGoPhrasal() {
+      const keys = ['go for', 'gone through', 'went out', 'went away', 'went on'];
+      keys.forEach((ans, idx) => {
+        const sel = document.getElementById(`go-${idx + 1}`);
+        const fb = document.getElementById(`gfb-${idx + 1}`);
+        if (sel.value === ans) {
+          fb.textContent = '✓';
+          fb.className = 'font-bold text-emerald-700';
+        } else {
+          fb.textContent = `✗ (${ans})`;
+          fb.className = 'font-bold text-red-600';
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. STAGE 5: EVI USE OF ENGLISH 10-QUESTION CLOZE
+    // =========================================================================
+    const clozeData = [
+      {
+        num: 1,
+        options: { A: 'threatened', B: 'have been threatened', C: 'have threatened', D: 'are threatening' },
+        correct: 'B',
+        reason: 'Marker "In recent decades" + Passive Voice (ecosystems are the object receiving the threat).'
+      },
+      {
+        num: 2,
+        options: { A: 'destroy', B: 'have destroyed', C: 'are destroyed', D: 'were destroyed' },
+        correct: 'C',
+        reason: 'Marker "Every year" (regular fact) + Present Simple Passive ("areas... are destroyed").'
+      },
+      {
+        num: 3,
+        options: { A: 'rate', B: 'speed', C: 'level', D: 'risk' },
+        correct: 'A',
+        reason: 'Fixed exam collocation: "at an alarming rate" (compare: "at the rate of").'
+      },
+      {
+        num: 4,
+        options: { A: 'habitats', B: 'ecosystems', C: 'species', D: 'individuals' },
+        correct: 'C',
+        reason: 'Context: "rare animal species" (note that "species" has the same singular and plural form).'
+      },
+      {
+        num: 5,
+        options: { A: 'extinct', B: 'threatened', C: 'hunted', D: 'conserved' },
+        correct: 'A',
+        reason: 'Collocation from Paragraph 1: "at risk of becoming extinct".'
+      },
+      {
+        num: 6,
+        options: { A: 'introduced', B: 'have been introduced', C: 'were introduced', D: 'will be introduced' },
+        correct: 'C',
+        reason: 'Specific finished past time ("last year") + Past Simple Passive ("laws were introduced").'
+      },
+      {
+        num: 7,
+        options: { A: 'made', B: 'had', C: 'did', D: 'were' },
+        correct: 'B',
+        reason: 'Causative structure: "had + object (special wildlife corridors) + V3 (built)".'
+      },
+      {
+        num: 8,
+        options: { A: 'build', B: 'building', C: 'to build', D: 'built' },
+        correct: 'D',
+        reason: 'Past participle (V3) completes the Causative structure "had corridors built".'
+      },
+      {
+        num: 9,
+        options: { A: 'reproduce', B: 'conserve', C: 'pollute', D: 'destroy' },
+        correct: 'A',
+        reason: 'Lexical meaning: animals move safely to find food and reproduce (have offspring).'
+      },
+      {
+        num: 10,
+        options: { A: 'out', B: 'away', C: 'on', D: 'through' },
+        correct: 'C',
+        reason: 'Phrasal verb "go on" = continue (from Paragraph 5: "if we don\'t want extinction to go on").'
+      }
+    ];
+
+    function renderClozeQuestions() {
+      const container = document.getElementById('cloze-questions-grid');
+      container.innerHTML = clozeData.map(q => `
+        <div id="q-card-${q.num}" class="p-4 rounded-2xl bg-sand border border-gray-200 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-forest text-sm">Question ${q.num}</span>
+            <span class="teacher-inline text-xs font-bold bg-mint text-forest px-2 py-0.5 rounded">Key: ${q.correct}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+            ${Object.entries(q.options).map(([letter, text]) => `
+              <label class="flex items-center gap-2 p-2 rounded-xl bg-white border border-gray-200 hover:border-sage cursor-pointer">
+                <input type="radio" name="cloze-${q.num}" value="${letter}" class="accent-forest" />
+                <span><strong class="text-forest">${letter})</strong> ${text}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="q-fb-${q.num}" class="hidden mt-2.5 p-2.5 rounded-xl text-xs"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkClozeTest() {
+      let score = 0;
+      clozeData.forEach(q => {
+        const selected = document.querySelector(`input[name="cloze-${q.num}"]:checked`);
+        const fb = document.getElementById(`q-fb-${q.num}`);
+        const card = document.getElementById(`q-card-${q.num}`);
+        fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-950', 'bg-red-100', 'text-red-950');
+        card.classList.remove('border-emerald-500', 'border-red-400');
+
+        if (selected && selected.value === q.correct) {
+          score++;
+          card.classList.add('border-emerald-500');
+          fb.classList.add('bg-emerald-100', 'text-emerald-950');
+          fb.innerHTML = `✅ <strong>Correct (${q.correct}: ${q.options[q.correct]})!</strong> ${q.reason}`;
+        } else {
+          card.classList.add('border-red-400');
+          fb.classList.add('bg-red-100', 'text-red-950');
+          fb.innerHTML = `❌ <strong>Answer: ${q.correct} (${q.options[q.correct]}).</strong> ${q.reason}`;
+        }
+      });
+
+      const banner = document.getElementById('cloze-score-banner');
+      banner.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-amber-100', 'text-amber-900');
+      banner.classList.add(score >= 8 ? 'bg-emerald-100' : 'bg-amber-100', score >= 8 ? 'text-emerald-900' : 'text-amber-900');
+      banner.textContent = `Final EVI Cloze Score: ${score} / 10 (${score * 10}%)`;
+    }
+
+    function resetClozeTest() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      clozeData.forEach(q => {
+        document.getElementById(`q-fb-${q.num}`).classList.add('hidden');
+        document.getElementById(`q-card-${q.num}`).classList.remove('border-emerald-500', 'border-red-400');
+      });
+      document.getElementById('cloze-score-banner').classList.add('hidden');
+    }
+
+    // Render Cloze questions on load
+    renderClozeQuestions();
+  </script>
+</body>
+</html>
